@@ -146,14 +146,15 @@ def lambert93_vers_wgs84(x, y):
 _cache = {}
 
 
-def geocoder(adresse, code_insee):
-    """(lon, lat, approximatif) pour une adresse, limité à la commune. None si rien."""
-    cle = (adresse, code_insee)
+def geocoder(adresse, code_insee, code_postal=None):
+    """(lon, lat, approximatif) pour une adresse, limité à la commune (ou au code postal). None si rien."""
+    cle = (adresse, code_insee, code_postal)
     if cle in _cache:
         return _cache[cle]
     res = None
     if adresse:
-        q = urllib.parse.urlencode({"q": adresse, "citycode": code_insee, "limit": 1})
+        q = urllib.parse.urlencode({"q": adresse, "citycode": code_insee, "limit": 1} if code_insee
+                                   else {"q": adresse, "postcode": code_postal, "limit": 1})
         for essai in range(3):
             try:
                 feats = lire_json(GEOCODEUR + "?" + q).get("features", [])
@@ -200,11 +201,18 @@ def professionnels(chemin_zip, codes):
             I = {k: i for i, k in enumerate(entete)}
             col = lambda r, k: r[I[k]].strip() if I[k] < len(r) else ""  # noqa: E731
             vus = set()
-            for r in lecteur:
-                if len(r) < len(entete) - 5:
-                    continue
+            # Une commune fusionnée garde parfois, dans l'Annuaire Santé, le code INSEE de l'ancienne
+            # commune (Vouvray-sur-Loir pour Montval-sur-Loir...). On garde donc aussi les lignes du
+            # même code postal qu'une commune du territoire : elles sont placées par géocodage puis
+            # gardées seulement si le point tombe dans une commune du territoire (voir main).
+            departements = {c[:2] for c in codes}
+            lignes = [r for r in lecteur if len(r) >= len(entete) - 5 and col(r, "Libellé mode exercice").startswith("Lib")
+                      and col(r, "Code commune (coord. structure)")[:2] in departements]
+            postaux = {col(r, "Code postal (coord. structure)") for r in lignes if col(r, "Code commune (coord. structure)") in codes}
+            for r in lignes:
                 code = col(r, "Code commune (coord. structure)")
-                if code not in codes or not col(r, "Libellé mode exercice").startswith("Lib"):
+                ancien = code not in codes
+                if ancien and col(r, "Code postal (coord. structure)") not in postaux:
                     continue
                 profession = col(r, "Libellé profession")
                 sf = col(r, "Libellé savoir-faire")
@@ -231,11 +239,12 @@ def professionnels(chemin_zip, codes):
                 elif profession == "Infirmier" and "pratique avancée" in sf:
                     specialite = "Pratique avancée"
                 yield {
-                    "categorie": cat, "code": code, "voie": voie,
+                    "categorie": cat, "code": code, "ancien": ancien, "voie": voie,
                     "lieu": col(r, "Complément point géographique (coord. structure)") or col(r, "Complément destinataire (coord. structure)"),
                     "cp": col(r, "Code postal (coord. structure)"), "commune": col(r, "Libellé commune (coord. structure)"),
                     "personne": {"nom": nom_pro.strip(), "profession": "Médecin généraliste" if cat == "generaliste" else profession,
-                                 "specialite": specialite},
+                                 "specialite": specialite,
+                                 "telephone": formater_tel(col(r, "Téléphone (coord. structure)"))},
                 }
 
 
@@ -286,10 +295,17 @@ ORDRE_CATEGORIES = ["etablissement", "generaliste", "specialiste", "dentiste", "
                     "reeducation", "psy", "osteo", "pharmacie"]
 
 
+METIERS_PLURIEL = {"Orthophoniste": "orthophonistes", "Orthoptiste": "orthoptistes", "Pédicure-Podologue": "pédicures-podologues",
+                   "Ergothérapeute": "ergothérapeutes", "Psychomotricien": "psychomotriciens", "Diététicien": "diététiciens",
+                   "Psychologue": "psychologues", "Psychothérapeute": "psychothérapeutes", "Ophtalmologie": "ophtalmologues"}
+
+
 def titre_cabinet(categorie, personnes, lieu):
     if len(personnes) == 1:
         return personnes[0]["nom"]
-    n = f"{len(personnes)} {PLURIELS[categorie][1]}"
+    metiers = {x.get("specialite") or x["profession"] for x in personnes}
+    pluriel = METIERS_PLURIEL.get(metiers.pop()) if len(metiers) == 1 else None
+    n = f"{len(personnes)} {pluriel or PLURIELS[categorie][1]}"
     nomme = re.search(r"maison|cabinet|msp|centre|p[ôo]le|sant[ée]|m[ée]dic|ophta", lieu or "", re.I)
     return f"{lieu} · {n}" if nomme else n[0].upper() + n[1:]
 
@@ -302,6 +318,21 @@ def cle_nom(commune, nom):
     t = unicodedata.normalize("NFD", f"{commune}|{nom}").encode("ascii", "ignore").decode().lower()
     t = re.sub(r"\bdr\.? ", "", t)
     return re.sub(r"[^a-z|]+", " ", t).strip()
+
+
+FICHIER_EXCLUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sante_exclus.tsv")
+
+
+def lire_exclus():
+    """Professionnels à ne pas afficher (cessation d'activité signalée, encore dans l'Annuaire Santé)."""
+    exclus = set()
+    if os.path.exists(FICHIER_EXCLUS):
+        with open(FICHIER_EXCLUS, encoding="utf-8") as f:
+            for ligne in f:
+                morceaux = ligne.rstrip("\n").split("\t")
+                if not ligne.startswith("#") and len(morceaux) >= 2 and morceaux[1].strip():
+                    exclus.add(cle_nom(morceaux[0], morceaux[1]))
+    return exclus
 
 
 def lire_doctolib():
@@ -333,12 +364,21 @@ def main():
 
     features = []
     doctolib = lire_doctolib()
+    exclus = lire_exclus()
 
     # Cabinets : chaque adresse est géocodée, puis un point par (position, catégorie) : deux
     # graphies d'une même adresse (« 19TER Avenue TOURS », « 19t Av de Tours ») se rejoignent.
     cabinets = {}
     for p in professionnels(chemin_rpps, codes):
+        if p["ancien"]:
+            g = geocoder(f"{p['voie']} {p['cp']} {p['commune']}", None, p["cp"]) if p["voie"] else None
+            code = tc.commune_de(g[0], g[1], communes)[0] if g else None
+            if not code:
+                continue
+            p["code"] = code
         commune = nom_commune[p["code"]]
+        if cle_nom(commune, p["personne"]["nom"]) in exclus:
+            continue
         g = geocoder(f"{p['voie']} {p['cp']} {commune}", p["code"]) if p["voie"] else None
         pos, approx = (g[:2], False) if g else (centre_commune(p["code"], communes), True)
         cle = (round(pos[0], 4), round(pos[1], 4), p["categorie"])
@@ -346,16 +386,26 @@ def main():
                                       "cp": p["cp"], "pos": pos, "approx": approx, "personnes": []})
         if not c["lieu"] and p["lieu"]:
             c["lieu"] = p["lieu"]
-        if p["personne"] not in c["personnes"]:
+        deja = next((x for x in c["personnes"] if x["nom"] == p["personne"]["nom"]), None)
+        if not deja:
             c["personnes"].append(p["personne"])
+        elif not deja["telephone"] and p["personne"]["telephone"]:
+            deja["telephone"] = p["personne"]["telephone"]
     for c in cabinets.values():
         c["personnes"].sort(key=lambda x: (x["profession"], x["nom"].replace("Dr ", "").split(" ")[-1]))
         for x in c["personnes"]:
             lien = doctolib.get(cle_nom(nom_commune[c["code"]], x["nom"]))
             if lien:
                 x["doctolib"] = lien
+        # Téléphone du cabinet publié par l'Annuaire Santé : un seul numéro pour tous -> numéro du
+        # cabinet ; sinon chacun garde le sien. Pas de numéro inventé pour ceux qui n'en ont pas.
+        numeros = {x["telephone"] for x in c["personnes"] if x["telephone"]}
+        tel_cabinet = numeros.pop() if len(numeros) == 1 and all(x["telephone"] for x in c["personnes"]) else ""
+        for x in c["personnes"]:
+            if tel_cabinet or not x["telephone"]:
+                x.pop("telephone")
         features.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": list(c["pos"])}, "properties": {
-            "categorie": c["categorie"], "source": "rpps", "titre": titre_cabinet(c["categorie"], c["personnes"], lieu_propre(c["lieu"])),
+            "categorie": c["categorie"], "source": "rpps", "telephone": tel_cabinet, "titre": titre_cabinet(c["categorie"], c["personnes"], lieu_propre(c["lieu"])),
             "personnes": c["personnes"], "lieu": lieu_propre(c["lieu"]), "adresse": "" if c["approx"] and re.search(r"\bBp\b|Cedex|Courrier", c["voie"]) else c["voie"],
             "cp": c["cp"], "commune": nom_commune[c["code"]], "insee": c["code"], "approximatif": c["approx"]}})
 
