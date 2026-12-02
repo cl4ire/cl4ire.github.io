@@ -1,0 +1,101 @@
+# Pages Doctolib des acteurs de santé (lien direct, icône dans la fiche).
+# Vérifiées une par une le 2026-12-02 via un moteur de recherche : nom, métier et commune identiques.
+# Doctolib n'a pas d'API ouverte et ses CGU interdisent l'extraction automatique : ce fichier se
+# complète à la main. Une ligne = commune<TAB>nom (comme dans la fiche, sans « Dr »)<TAB>adresse de la page.
+# Pour un établissement, le nom est celui de la fiche (FINESS). Lu par outils/build_sante.py.
+Montval-sur-Loir	Stephane Brossaud	https://www.doctolib.fr/medecin-generaliste/montval-sur-loir/stephane-brossaud-montval-sur-loir
+Montval-sur-Loir	Xavier Varangot	https://www.doctolib.fr/medecin-generaliste/montval-sur-loir/xavier-varangot-chateau-du-loir
+Montval-sur-Loir	Yves Lidec	https://www.doctolib.fr/medecin-generaliste/montval-sur-loir/yves-lidec-chateau-du-loir
+Montval-sur-Loir	Inès Gerard	https://www.doctolib.fr/medecin-generaliste/montval-sur-loir/ines-gerard
+Montval-sur-Loir	Thomas Van Damme	https://www.doctolib.fr/medecin-generaliste/montval-sur-loir/thomas-van-damme
+Montval-sur-Loir	Ilyess Mejri	https://www.doctolib.fr/medecin-generaliste/chateau-du-loir/ilyess-mejri
+Montval-sur-Loir	Patrick Minard	https://www.doctolib.fr/dentiste/montval-sur-loir/patrick-minard
+Montval-sur-Loir	Ana Maria Murgea	https://www.doctolib.fr/dentiste/montval-sur-loir/ana-maria-murgea
+Montval-sur-Loir	Flavie Thomas	https://www.doctolib.fr/infirmier/montval-sur-loir/flavie-thomas-montval-sur-loir
+Montval-sur-Loir	Marine Collette	https://www.doctolib.fr/infirmier/montval-sur-loir/marine-collette
+Montval-sur-Loir	Damian Szczepko	https://www.doctolib.fr/masseur-kinesitherapeute/montval-sur-loir/damian-szczepko-chateau-du-loir
+Montval-sur-Loir	Allan Dumont	https://www.doctolib.fr/masseur-kinesitherapeute/montval-sur-loir/allan-dumont-chateau-du-loir
+Montval-sur-Loir	Lucille Durand	https://www.doctolib.fr/masseur-kinesitherapeute/montval-sur-loir/lucille-durand-chateau-du-loir
+Montval-sur-Loir	Francois Cottereau	https://www.doctolib.fr/masseur-kinesitherapeute/montval-sur-loir/francois-cottereau-chateau-du-loir
+Montval-sur-Loir	Eva Janvrin	https://www.doctolib.fr/osteopathe/montval-sur-loir/eva-janvrin
+Montval-sur-Loir	Marjorie Mouzard	https://www.doctolib.fr/osteopathe/taninges/marjorie-mouzard
+Montval-sur-Loir	Katia Bounouader	https://www.doctolib.fr/pedicure-podologue/montval-sur-loir/katia-bounouader
+Montval-sur-Loir	Chloe Leger	https://www.doctolib.fr/pedicure-podologue/montval-sur-loir/chloe-leger
+Montval-sur-Loir	Estelle Brossaud-Parrot	https://www.doctolib.fr/pedicure-podologue/montval-sur-loir/estelle-brossaud-parrot
+Montval-sur-Loir	Marie Samson	https://www.doctolib.fr/orthophoniste/montval-sur-loir/marie-samson-72500
+Montval-sur-Loir	Myriam Allard-Pittalis	https://www.doctolib.fr/orthophoniste/montval-sur-loir/myriam-allard-pittalis-montval-sur-loir
+Montval-sur-Loir	Nina Trihan	https://www.doctolib.fr/psychologue/montval-sur-loir/nina-trihan-chateau-du-loir
+Montval-sur-Loir	Centre Hospitalier Montval sur Loir	https://www.doctolib.fr/hopital-public/montval-sur-loir/centre-hospitalier-chateau-du-loir-montval-sur-loir
+Montval-sur-Loir	Pharmacie du Centre	https://www.doctolib.fr/pharmacie/montval-sur-loir/pharmacie-du-centre-montval-sur-loir
+Montval-sur-Loir	LBM Cerballiance Pays de la Oire	https://www.doctolib.fr/laboratoire/vouvray/cerballiance-laboratoire-de-biologie-medicale-vouvray
+La Chartre-sur-le-Loir	Christophe Boyer	https://www.doctolib.fr/medecin-generaliste/la-chartre-sur-le-loir/christophe-boyer-la-chartre-sur-le-loir
+La Chartre-sur-le-Loir	Pharmacie Principale	https://www.doctolib.fr/pharmacie/la-chartre-sur-le-loir/pharmacie-principale-la-chartre-sur-le-loir
+La Chartre-sur-le-Loir	Audrey Tesse	https://www.doctolib.fr/osteopathe/la-chartre-sur-le-loir/audrey-tesse
+La Chartre-sur-le-Loir	Anne-Lise Deroux	https://www.doctolib.fr/sage-femme/la-chartre-sur-le-loir/anne-lise-deroux
+Loir en Vallée	Sebastien Forget	https://www.doctolib.fr/osteopathe/loir-en-vallee/sebastien-forget
+Loir en Vallée	Geoffrey Beautru	https://www.doctolib.fr/osteopathe/loir-en-vallee/geoffrey-beautru
+Loir en Vallée	Jean-Yves Charabouska	https://www.doctolib.fr/osteopathe/loir-en-vallee/jean-yves-charabouska
+Courdemanche	Pharmacie Bracquemond	https://www.doctolib.fr/pharmacie/courdemanche/pharmacie-bracquemond
+Courdemanche	Benoit Vergereau	https://www.doctolib.fr/osteopathe/courdemanche/benoit-vergereau
+Montval-sur-Loir	Roya Jeanneret	https://www.doctolib.fr/orthoptiste/montval-sur-loir/roya-jeanneret-paris
+Thoiré-sur-Dinan	Roya Jeanneret	https://www.doctolib.fr/orthoptiste/montval-sur-loir/roya-jeanneret-paris
+Le Grand-Lucé	Frederic Guyonnet	https://www.doctolib.fr/osteopathe/le-grand-luce/frederic-guyonnet
+Lhomme	Valentin Bodelet	https://www.doctolib.fr/medecin-generaliste/lhomme/valentin-bodelet-72340-lhomme
+Écommoy	Aurelie Laveau	https://www.doctolib.fr/medecin-generaliste/ecommoy/aurelie-laveau
+Écommoy	Jean-Francois Laffont	https://www.doctolib.fr/medecin-generaliste/ecommoy/jean-francois-laffont-ecommoy-72220
+Écommoy	Nicolas Bourges	https://www.doctolib.fr/medecin-generaliste/ecommoy/nicolas-bourges
+Écommoy	Laurence Quesne-Laffont	https://www.doctolib.fr/medecin-generaliste/ecommoy/laurence-quesne-laffont
+Écommoy	Delphine Bruneau	https://www.doctolib.fr/medecin-generaliste/ecommoy/delphine-bruneau-ecommoy
+Écommoy	Bastien Briere	https://www.doctolib.fr/osteopathe/le-mans/bastien-briere
+Écommoy	Benjamin Legrand	https://www.doctolib.fr/osteopathe/le-mans/benjamin-legrand
+Écommoy	Eric Despres	https://www.doctolib.fr/masseur-kinesitherapeute/ecommoy/eric-despres-ecommoy-72220
+Écommoy	Romain Pioger	https://www.doctolib.fr/masseur-kinesitherapeute/ecommoy/romain-pioger-ecommoy
+Écommoy	Karine Rossard Leblay	https://www.doctolib.fr/pedicure-podologue/mayet/karine-rossard
+Écommoy	Celine Chauveau	https://www.doctolib.fr/pedicure-podologue/ecommoy/celine-chauveau-ecommoy
+Écommoy	Charlotte Baumier	https://www.doctolib.fr/pedicure-podologue/ecommoy/charlotte-baumier
+Écommoy	Maximilian Klein	https://www.doctolib.fr/pedicure-podologue/mayet/maximilian-klein
+Laigné-Saint-Gervais	Marina Bandalac	https://www.doctolib.fr/dentiste/laigne-saint-gervais/marina-bandalac
+Laigné-Saint-Gervais	Marin Bandalac	https://www.doctolib.fr/dentiste/laigne-saint-gervais/marin-bandalac
+Moncé-en-Belin	Olivier Jousset	https://www.doctolib.fr/medecin-generaliste/monce-en-belin/olivier-jousset
+Moncé-en-Belin	Fabienne Lopez Deligny	https://www.doctolib.fr/dentiste/monce-en-belin/fabienne-lopez-deligny
+Moncé-en-Belin	Bernard Bailleul	https://www.doctolib.fr/osteopathe/monce-en-belin/bernard-bailleul-monce-en-belin
+Moncé-en-Belin	Emmanuelle Geneslay	https://www.doctolib.fr/infirmier/monce-en-belin/emmanuelle-geneslay-monce-en-belin
+Teloché	Loelie Desmoulins	https://www.doctolib.fr/cabinet-paramedical/teloche/temeoo-teloche-loelie-desmoulins
+Teloché	Bernard Richard	https://www.doctolib.fr/medecin-generaliste/teloche/bernard-richard
+Teloché	Hubert Weibel	https://www.doctolib.fr/masseur-kinesitherapeute/teloche/hubert-weibel
+Teloché	Pharmacie Martin-Toutin	https://www.doctolib.fr/pharmacie/teloche/pharmacie-martin-toutin
+Le Lude	Elisabeth Pierre	https://www.doctolib.fr/medecin-generaliste/le-lude/elisabeth-pierre
+Le Lude	Patrice Oger	https://www.doctolib.fr/medecin-generaliste/le-lude/patrice-oger
+Le Lude	Olivier Lyon	https://www.doctolib.fr/medecin-generaliste/le-lude/olivier-lyon
+Le Lude	Lucie Hamel	https://www.doctolib.fr/osteopathe/bauge-en-anjou/lucie-hamel
+Le Lude	Damian Szczepko	https://www.doctolib.fr/masseur-kinesitherapeute/le-lude/damian-szczepko
+Mayet	Alicia Maria Diaz Pilco	https://www.doctolib.fr/medecin-generaliste/mayet/alicia-maria-diaz-pilco
+Mayet	Rachid Benrahou	https://www.doctolib.fr/medecin-generaliste/mayet/rachid-benrahou-mayet
+Mayet	Pedro Felipe Fuentes Ruiz	https://www.doctolib.fr/medecin-generaliste/mayet/felipe-fuentes
+Vaas	Doina Coltuneac	https://www.doctolib.fr/medecin-generaliste/vaas/doina-coltuneac
+Vaas	Nicolae Ghica	https://www.doctolib.fr/masseur-kinesitherapeute/vaas/nicolae-ghica-vaas
+Vaas	Teofil Iordache	https://www.doctolib.fr/masseur-kinesitherapeute/vaas/teofil-iordache
+Vaas	Jessica Poussin	https://www.doctolib.fr/infirmier/vaas/jessica-poussin
+Vaas	Mehdi Cherif	https://www.doctolib.fr/centre-d-ophtalmologie/le-mans/ophtamaine-le-mans
+Vaas	Renaud Laballe	https://www.doctolib.fr/centre-d-ophtalmologie/le-mans/ophtamaine-le-mans
+Vaas	Florence Ribeaudeau-Saindelle	https://www.doctolib.fr/centre-d-ophtalmologie/le-mans/ophtamaine-le-mans
+Luché-Pringé	Florian Besseau	https://www.doctolib.fr/medecin-generaliste/luche-pringe/florian-besseau
+Luché-Pringé	Gaelle Texier-Legendre	https://www.doctolib.fr/medecin-generaliste/luche-pringe/gaelle-texier-legendre
+Luché-Pringé	Sebastien Lecomte	https://www.doctolib.fr/masseur-kinesitherapeute/luche-pringe/sebastien-lecomte-luche-pringe
+Luché-Pringé	Catherine Pousse	https://www.doctolib.fr/infirmier/luche-pringe/catherine-pousse
+Luché-Pringé	Pharmacie Bois-Saulnier	https://www.doctolib.fr/pharmacie/luche-pringe/pharmacie-bois-saulnier
+Mansigné	Jade Baulat	https://www.doctolib.fr/medecin-generaliste/mansigne/jade-baulat
+Mansigné	Edith Derquin	https://www.doctolib.fr/medecin-generaliste/mansigne/edith-derquin-havet
+Yvré-le-Pôlin	Jean-Paul Vieillepeau	https://www.doctolib.fr/medecin-generaliste/yvre-le-polin/jean-paul-vieillepeau
+Yvré-le-Pôlin	Gerald Vieillepeau	https://www.doctolib.fr/medecin-generaliste/yvre-le-polin/gerald-vieillepeau
+Pontvallain	Jeremie Bouttier	https://www.doctolib.fr/masseur-kinesitherapeute/pontvallain/jeremie-bouttier
+Pontvallain	Helene Branger	https://www.doctolib.fr/masseur-kinesitherapeute/pontvallain/helene-branger
+Yvré-le-Pôlin	Jeremie Bouttier	https://www.doctolib.fr/masseur-kinesitherapeute/pontvallain/jeremie-bouttier
+Yvré-le-Pôlin	Helene Branger	https://www.doctolib.fr/masseur-kinesitherapeute/pontvallain/helene-branger
+Pontvallain	Pharmacie de Pontvallain	https://www.doctolib.fr/pharmacie/pontvallain/pharmacie-de-pontvallain
+Mayet	Florina Gabor	https://www.doctolib.fr/masseur-kinesitherapeute/mayet/florina-gabor
+Mayet	Liviu Gheorghiu	https://www.doctolib.fr/masseur-kinesitherapeute/mayet/liviu-gheorghui
+Laigné-Saint-Gervais	Valeria Neacsu	https://www.doctolib.fr/medecin-generaliste/laigne-en-belin/valeria-neacsu
+Laigné-Saint-Gervais	Andreea Ardeleanu	https://www.doctolib.fr/medecin-generaliste/laigne-en-belin/andreea-ardeleanu-laigne-en-belin
+Laigné-Saint-Gervais	Andreea Mocanu	https://www.doctolib.fr/medecin-generaliste/laigne-en-belin/andreea-mocanu
+Écommoy	Delphine Daumer	https://www.doctolib.fr/sage-femme/ecommoy/delphine-daumer
