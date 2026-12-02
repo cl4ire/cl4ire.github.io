@@ -1,0 +1,4 @@
+# Professionnels à retirer de la couche « Acteurs de santé » alors qu'ils figurent encore dans
+# l'Annuaire Santé (fin d'activité, départ...). Une ligne = commune<TAB>nom (comme dans la fiche,
+# sans « Dr »)<TAB>raison et date. Lu par outils/build_sante.py.
+Luceau	Philippe Lamour	n'exerce plus d'après Claire (2026-12-02), encore inscrit au RPPS du 1er décembre 2026
