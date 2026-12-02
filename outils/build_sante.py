@@ -335,6 +335,21 @@ def lire_exclus():
     return exclus
 
 
+FICHIER_CORRECTIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sante_corrections.tsv")
+
+
+def lire_corrections():
+    """{clé commune|nom: (adresse, commune)} : adresse de cabinet confirmée à la main."""
+    corrections = {}
+    if os.path.exists(FICHIER_CORRECTIONS):
+        with open(FICHIER_CORRECTIONS, encoding="utf-8") as f:
+            for ligne in f:
+                m = ligne.rstrip("\n").split("\t")
+                if not ligne.startswith("#") and len(m) >= 4 and m[2].strip():
+                    corrections[cle_nom(m[0], m[1])] = (m[2].strip(), m[3].strip())
+    return corrections
+
+
 def lire_doctolib():
     """{clé commune|nom: adresse de la page Doctolib}, saisi à la main (voir le fichier)."""
     liens = {}
@@ -365,6 +380,8 @@ def main():
     features = []
     doctolib = lire_doctolib()
     exclus = lire_exclus()
+    corrections = lire_corrections()
+    code_de_nom = {cle_nom(nom, ""): code for code, nom in nom_commune.items()}
 
     # Cabinets : chaque adresse est géocodée, puis un point par (position, catégorie) : deux
     # graphies d'une même adresse (« 19TER Avenue TOURS », « 19t Av de Tours ») se rejoignent.
@@ -379,6 +396,10 @@ def main():
         commune = nom_commune[p["code"]]
         if cle_nom(commune, p["personne"]["nom"]) in exclus:
             continue
+        corr = corrections.get(cle_nom(commune, p["personne"]["nom"]))
+        if corr and cle_nom(corr[1], "") in code_de_nom:
+            p["voie"], p["code"], p["lieu"] = corr[0], code_de_nom[cle_nom(corr[1], "")], ""
+            commune = nom_commune[p["code"]]
         g = geocoder(f"{p['voie']} {p['cp']} {commune}", p["code"]) if p["voie"] else None
         pos, approx = (g[:2], False) if g else (centre_commune(p["code"], communes), True)
         cle = (round(pos[0], 4), round(pos[1], 4), p["categorie"])

@@ -1,0 +1,5 @@
+# Adresses de cabinet corrigées à la main (l'Annuaire Santé n'est pas à jour pour ces personnes).
+# Une ligne = commune dans l'Annuaire Santé<TAB>nom (comme dans la fiche, sans « Dr »)<TAB>adresse confirmée<TAB>commune confirmée<TAB>source et date.
+# Lu par outils/build_sante.py.
+Le Grand-Lucé	Frederic Guyonnet	37 Rue du Pavois	Le Grand-Lucé	confirmé par Claire le 2026-12-02 (avant : 2 rue des Sorbiers)
+Loir en Vallée	Carole Lombard	16 Rue Gabriel Guyon	Thoiré-sur-Dinan	confirmé par Claire le 2026-12-02 (avant : ZA le Gué, Loir en Vallée)
