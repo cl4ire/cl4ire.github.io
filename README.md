@@ -3873,3 +3873,9 @@ couches `medecins` / `dentistes` tirées d'OpenStreetMap, quasi vides ici.
   professionnels d'une même catégorie à la même adresse ; les points d'une
   même adresse (maison de santé) sont écartés en petit cercle pour rester
   cliquables. Adresse introuvable : centre de la commune, signalé dans la fiche.
+- **Doctolib** : icône (lien direct vers la page) seulement pour les
+  professionnels et établissements dont la page Doctolib a été vérifiée à la
+  main, listés dans `outils/sante_doctolib.tsv` (commune, nom, adresse).
+  Doctolib n'a pas d'API ouverte et ses CGU interdisent l'extraction
+  automatique : pas de vérification automatique, le fichier se complète à la
+  main et `build_sante.py` l'applique à chaque reconstruction.

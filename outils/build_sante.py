@@ -294,6 +294,29 @@ def titre_cabinet(categorie, personnes, lieu):
     return f"{lieu} · {n}" if nomme else n[0].upper() + n[1:]
 
 
+FICHIER_DOCTOLIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sante_doctolib.tsv")
+
+
+def cle_nom(commune, nom):
+    import unicodedata
+    t = unicodedata.normalize("NFD", f"{commune}|{nom}").encode("ascii", "ignore").decode().lower()
+    t = re.sub(r"\bdr\.? ", "", t)
+    return re.sub(r"[^a-z|]+", " ", t).strip()
+
+
+def lire_doctolib():
+    """{clé commune|nom: adresse de la page Doctolib}, saisi à la main (voir le fichier)."""
+    liens = {}
+    if os.path.exists(FICHIER_DOCTOLIB):
+        with open(FICHIER_DOCTOLIB, encoding="utf-8") as f:
+            for ligne in f:
+                morceaux = ligne.rstrip("\n").split("\t")
+                if ligne.startswith("#") or len(morceaux) < 3 or not morceaux[2].startswith("https://www.doctolib.fr/"):
+                    continue
+                liens[cle_nom(morceaux[0], morceaux[1])] = morceaux[2].strip()
+    return liens
+
+
 def formater_tel(t):
     t = re.sub(r"\D", "", t or "")
     return " ".join(t[i:i + 2] for i in range(0, 10, 2)) if len(t) == 10 else t
@@ -309,6 +332,7 @@ def main():
     nom_commune = territoire.communes
 
     features = []
+    doctolib = lire_doctolib()
 
     # Cabinets : chaque adresse est géocodée, puis un point par (position, catégorie) : deux
     # graphies d'une même adresse (« 19TER Avenue TOURS », « 19t Av de Tours ») se rejoignent.
@@ -326,6 +350,10 @@ def main():
             c["personnes"].append(p["personne"])
     for c in cabinets.values():
         c["personnes"].sort(key=lambda x: (x["profession"], x["nom"].replace("Dr ", "").split(" ")[-1]))
+        for x in c["personnes"]:
+            lien = doctolib.get(cle_nom(nom_commune[c["code"]], x["nom"]))
+            if lien:
+                x["doctolib"] = lien
         features.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": list(c["pos"])}, "properties": {
             "categorie": c["categorie"], "source": "rpps", "titre": titre_cabinet(c["categorie"], c["personnes"], lieu_propre(c["lieu"])),
             "personnes": c["personnes"], "lieu": lieu_propre(c["lieu"]), "adresse": "" if c["approx"] and re.search(r"\bBp\b|Cedex|Courrier", c["voie"]) else c["voie"],
@@ -344,6 +372,9 @@ def main():
             "titre": titre(e["nom"]), "type": e["type"], "finess": e["finess"], "telephone": formater_tel(e["telephone"]),
             "lieu": lieu_propre(e["lieu"]), "adresse": e["voie"], "cp": e["cp"], "commune": commune,
             "insee": e["code"], "approximatif": approx}})
+        lien = doctolib.get(cle_nom(commune, titre(e["nom"])))
+        if lien:
+            features[-1]["properties"]["doctolib"] = lien
 
     # Plusieurs points à la même position (maison de santé : médecins, infirmiers, kinés...) :
     # on les écarte en petit cercle (~12 m) pour qu'on puisse cliquer sur chacun.
@@ -374,7 +405,8 @@ def main():
         p = ft["properties"]
         compte[p["categorie"]] = compte.get(p["categorie"], 0) + len(p.get("personnes") or [1])
     approx = sum(1 for ft in features if ft["properties"]["approximatif"])
-    print(f"{ident} : {len(features)} points ({approx} approximatifs) ; {compte}")
+    n_doc = sum(1 for ft in features for x in (ft["properties"].get("personnes") or [ft["properties"]]) if x.get("doctolib"))
+    print(f"{ident} : {len(features)} points ({approx} approximatifs) ; {compte} ; {n_doc} liens Doctolib")
 
 
 if __name__ == "__main__":
