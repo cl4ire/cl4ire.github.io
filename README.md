@@ -3767,6 +3767,7 @@ jeux nationaux les plus utilisés), en écartant ce qui existe déjà ou a déj�
 | Parcelles forestières ONF (`parcellesForestieres`) | Nature & rando | ONF (copie Esri France ArcGIS Online) | `outils/build_onf.py` |
 | Points de rencontre des secours en forêt (`prsf`) | Sécurité & santé | IGN Géoplateforme (PRSF) | `outils/build_onf.py` |
 | Collectes de don du sang (`donSang`) | Sécurité & santé | Établissement français du sang, API « oudonner » v3 | en direct |
+| Acteurs de santé (`sante`) | Sécurité & santé | Agence du Numérique en Santé : Annuaire Santé (RPPS, libre accès) + FINESS, data.gouv.fr | `outils/build_sante.py` (mensuel) |
 | Événements locaux (`evenements`) | Sorties & événements | Agendas des offices de tourisme (Tourinsoft), data.sarthe.fr | en direct |
 
 - **data.sarthe.fr** (Opendatasoft du Département) répond avec `Access-Control-Allow-Origin: *`
@@ -3842,3 +3843,33 @@ la popup est ouverte normalement mais masquée, et son nœud de contenu est
 déplacé dans le panneau le temps de l'ouverture. Sur ordinateur, rien ne
 change. Un code qui cherche un élément dans une popup ouverte doit passer
 par `popup._contentNode` plutôt que `popup.getElement()` (voir map.js).
+
+## Acteurs de santé (`sante`)
+
+Couche du groupe Sécurité & santé, sur les trois cartes, construite par
+`outils/build_sante.py` (un fichier `securite/sante.geojson` par territoire,
+reconstruit chaque mois par `donnees-mensuelles.yml` pour GéoBercé et
+`donnees-territoires.yml` pour les autres). Elle remplace l'idée des anciennes
+couches `medecins` / `dentistes` tirées d'OpenStreetMap, quasi vides ici.
+
+- **Sources** : deux jeux ouverts de l'Agence du Numérique en Santé sur
+  data.gouv.fr, Licence Ouverte 2.0. Annuaire Santé « données en libre accès »
+  (RPPS) pour les professionnels, FINESS « Structures » pour les établissements.
+  Aucun contenu de l'annuaire santé de la communauté de communes n'est repris.
+- **RGPD** : seuls les professionnels en exercice **libéral** sont listés, à
+  l'adresse de leur **cabinet** telle que publiée par l'Annuaire Santé, avec
+  leur nom d'exercice, leur profession et leur spécialité. Pas de téléphone ni
+  de courriel individuel. Les salariés (hôpital, EHPAD...) ne sont pas listés
+  un par un : leur établissement figure sur la carte.
+- **Catégories** (`TYPES_SANTE`, js/config.js) : généralistes, spécialistes,
+  dentistes, infirmiers, kinés, sages-femmes, rééducation (orthophonistes,
+  orthoptistes, podologues, ergothérapeutes, psychomotriciens, diététiciens),
+  psychologues, ostéopathes, pharmacies, et « hôpitaux, centres et maisons de
+  santé » (hôpitaux, USLD, centres de santé, MSP, CMP/CATTP, laboratoires,
+  maison médicale de garde, SSIAD/SPASAD, CLIC). EHPAD et résidences autonomie
+  restent dans leur couche. Pharmaciens, biologistes, opticiens et
+  audioprothésistes ne sont pas listés comme personnes.
+- **Placement** : géocodeur de la Géoplateforme (IGN). Un point regroupe les
+  professionnels d'une même catégorie à la même adresse ; les points d'une
+  même adresse (maison de santé) sont écartés en petit cercle pour rester
+  cliquables. Adresse introuvable : centre de la commune, signalé dans la fiche.

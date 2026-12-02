@@ -1,8 +1,9 @@
-name: Données mensuelles (artisans, associations)
+name: Données mensuelles (artisans, associations, santé)
 
 # Reconstruit chaque mois, depuis les registres publics :
 # - couches/commerces/artisans.geojson (registre SIRENE, outils/build_artisans.py)
 # - couches/associations/associations.geojson (RNA, outils/build_associations.py)
+# - couches/securite/sante.geojson (Annuaire Santé RPPS + FINESS, outils/build_sante.py)
 # Chaque script s'arrête en erreur s'il ne trouve rien : le fichier existant
 # est alors gardé tel quel, et l'autre couche est quand même mise à jour.
 on:
@@ -29,22 +30,27 @@ jobs:
         continue-on-error: true
         run: python3 outils/build_associations.py
 
+      - name: Acteurs de santé (Annuaire Santé, FINESS)
+        id: sante
+        continue-on-error: true
+        run: python3 outils/build_sante.py
+
       - name: Commit si les données ont changé
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add couches/commerces/artisans.geojson couches/associations/associations.geojson
+          git add couches/commerces/artisans.geojson couches/associations/associations.geojson couches/securite/sante.geojson
           # Seule la date de mise à jour a changé ? Rien à publier.
           if git diff --cached --quiet || [ -z "$(git diff --cached -U0 | grep '^[+-] ' | grep -v '"mise_a_jour"' || true)" ]; then
             echo "Pas de changement dans les données."
             exit 0
           fi
-          git commit -m "Mise à jour mensuelle des artisans et des associations"
+          git commit -m "Mise à jour mensuelle des artisans, des associations et des acteurs de santé"
           git push
 
       - name: Signaler un échec
-        if: steps.artisans.outcome == 'failure' || steps.associations.outcome == 'failure'
+        if: steps.artisans.outcome == 'failure' || steps.associations.outcome == 'failure' || steps.sante.outcome == 'failure'
         run: |
-          echo "::error::Artisans : ${{ steps.artisans.outcome }} · Associations : ${{ steps.associations.outcome }}"
+          echo "::error::Artisans : ${{ steps.artisans.outcome }} · Associations : ${{ steps.associations.outcome }} · Santé : ${{ steps.sante.outcome }}"
           exit 1
