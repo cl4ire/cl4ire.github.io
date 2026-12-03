@@ -1,0 +1,14 @@
+# Professionnels à retirer de la couche « Acteurs de santé » alors qu'ils figurent encore dans
+# l'Annuaire Santé (fin d'activité, départ...). Une ligne = commune<TAB>nom (comme dans la fiche,
+# sans « Dr »)<TAB>raison et date. Lu par outils/build_sante.py.
+Luceau	Philippe Lamour	n'exerce plus d'après Claire (2026-12-02), encore inscrit au RPPS du 1er décembre 2026
+Montval-sur-Loir	Fabienne Brehin	n'exerce plus à Montval d'après Claire (2026-12-02)
+Montval-sur-Loir	Christine Bruckert	n'exerce plus à Montval d'après Claire (2026-12-02)
+Marçon	Cannelle Duphil	n'exerce plus ici d'après Claire (2026-12-02)
+Le Grand-Lucé	Paul Gautier	n'exerce plus d'après Claire (2026-12-02)
+Montval-sur-Loir	Louis-Marie Alaix	n'exerce plus ici d'après Claire (2026-12-02)
+Marçon	Yann Chardron	n'exerce plus d'après Claire (2026-12-02)
+Courdemanche	Clemence Bouin	n'exerce plus ici d'après Claire (2026-12-02) ; garde son cabinet d'Écommoy
+Montval-sur-Loir	Placide Mongazi	n'exerce plus ici d'après Claire (2026-12-02)
+Montval-sur-Loir	Nassim Belhatri	n'exerce plus ici d'après Claire (2026-12-02)
+Loir en Vallée	Paola Brault	liquidatrice de son cabinet infirmier (Societe.com), retirée le 2026-12-02 sauf preuve contraire
