@@ -549,6 +549,24 @@ a.commune-badge-vigieau:hover { text-decoration: underline; }
     border-radius: 50%; color: #fff; font-size: 15px;
 }
 .hero-tile-label { font-size: 13px; font-weight: 700; color: var(--ink); }
+/* Grandes tuiles de l'accueil : dessin en couleur dans une pastille de
+   verre teintée de la couleur de la couche (--teinte). */
+.hero-tile-illu {
+    display: flex; align-items: center; justify-content: center;
+    width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 20px;
+    background: rgba(255,255,255,0.6);
+    background: linear-gradient(150deg, color-mix(in srgb, var(--teinte) 14%, #fff), color-mix(in srgb, var(--teinte) 30%, #fff));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -2px 6px color-mix(in srgb, var(--teinte) 18%, transparent),
+                0 4px 12px color-mix(in srgb, var(--teinte) 22%, transparent);
+    transition: transform 0.2s ease;
+}
+.hero-tile-illu img { width: 46px; height: 46px; display: block; }
+/* Teinte propre au dessin quand la couleur de la couche est un gris neutre. */
+.hero-tile-illu.illu-colis { --teinte: #D9A866 !important; }
+.hero-tile-illu.illu-courrier { --teinte: #E39596 !important; }
+.hero-tile-illu.illu-artisan { --teinte: #7A5C8E !important; }
+.hero-tile:hover .hero-tile-illu { transform: scale(1.06) rotate(-3deg); }
+@media (prefers-reduced-motion: reduce) { .hero-tile:hover .hero-tile-illu { transform: none; } }
 
 #hero-communes { margin: 6px 0 4px; }
 #hero-communes label { display: block; font-size: 12.5px; color: var(--ardoise); margin-bottom: 6px; }
