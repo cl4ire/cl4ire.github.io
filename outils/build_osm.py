@@ -9,7 +9,7 @@ Pour le territoire donné (--territoire <id>, geoberce par défaut) :
   5. écrit un fichier .geojson par couche, au même format que celles de GéoBercé.
 
 Couches produites : commerces, banques, education, parkings, toilettes, fontaines, dechets,
-bibliotheques, marches, airesJeu, equipementSportif, antennes, lockers_osm, pompiers,
+bibliotheques, marches, airesJeu, equipementSportif, lockers_osm, pompiers,
 gendarmerie, ehpad, officesTourisme, campingcar, patrimoineRural, cours_eau, velo,
 randonnees_osm. Les fichiers de complément saisis à la main (lockers_manuels,
 randonnees) sont créés vides s'ils n'existent pas.
@@ -84,7 +84,7 @@ def requete_points(bbox):
   nwr["craft"~"^(photographer|caterer|handicraft|winery)$"]({b});
   nwr["tourism"~"^(museum|information|caravan_site)$"]({b});
   nwr["leisure"~"^({LOISIRS})$"]({b});
-  nwr["man_made"~"^(mast|watermill|windmill)$"]({b});
+  nwr["man_made"~"^(watermill|windmill)$"]({b});
   nwr["historic"~"^(wayside_cross|wayside_shrine|calvary)$"]({b});
 );
 out center tags;"""
@@ -268,8 +268,6 @@ def classer(el):
         sorties.append(("gendarmerie", tags_utiles(t)))
     if amenity == "social_facility" and t.get("social_facility") == "nursing_home":
         sorties.append(("ehpad", tags_utiles(t)))
-    if man_made == "mast" and (t.get("tower:type") == "communication" or t.get("communication:mobile_phone") == "yes"):
-        sorties.append(("antennes", tags_utiles(t)))
     if tourism == "information" and t.get("information") == "office":
         sorties.append(("officesTourisme", tags_utiles(t)))
     if tourism == "caravan_site":
@@ -305,7 +303,7 @@ FICHIERS = {
     "parkings": "services/parkings.geojson", "toilettes": "services/toilettes.geojson",
     "fontaines": "services/fontaines.geojson", "bibliotheques": "services/bibliotheques.geojson",
     "marches": "services/marches.geojson", "airesJeu": "services/airesJeu.geojson",
-    "equipementSportif": "services/equipementSportif.geojson", "antennes": "services/antennes.geojson",
+    "equipementSportif": "services/equipementSportif.geojson",
     "lockers_osm": "services/lockers_osm.geojson", "dechets": "services/dechets.geojson",
     "pompiers": "securite/pompiers.geojson", "gendarmerie": "securite/gendarmerie.geojson", "ehpad": "securite/ehpad.geojson",
     "structures_pe": "famille/structures_pe_osm.geojson", "officesTourisme": "tourisme/officesTourisme.geojson", "campingcar": "tourisme/campingcar.geojson",
