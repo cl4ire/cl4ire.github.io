@@ -1,51 +1,24 @@
-Données des territoires, 2026-11-10T13:14Z
+Données des territoires, 2026-12-08T15:55Z
 ### osm (geosudsarthe)
 Overpass : points d'intérêt
   overpass-api.de essai 1 : HTTP Error 502: Bad Gateway
   overpass-api.de essai 2 : HTTP Error 502: Bad Gateway
-  overpass-api.de : 1504 éléments
-Overpass : cours d'eau et itinéraires
-  overpass-api.de essai 1 : HTTP Error 502: Bad Gateway
-  overpass-api.de essai 2 : HTTP Error 502: Bad Gateway
-  overpass-api.de : 1009 éléments
-  diagnostic : éléments par type {'way': 946, 'relation': 63} ; relations par route={'hiking': 53, 'bicycle': 10}
-    hiking lwn - « Circuit de Carnuta à Bercé » : 13 membres, 13 voies, 9 avec géométrie, 0 dans le territoire
-    hiking lwn - « Sentier de l'École de la Forêt » : 2 membres, 2 voies, 2 avec géométrie, 0 dans le territoire
-    hiking lwn J5 « J5 » : 60 membres, 60 voies, 24 avec géométrie, 0 dans le territoire
-    bicycle lcn 28 « Lac du Val Joyeux et campagne tourangelle » : 75 membres, 75 voies, 25 avec géométrie, 0 dans le territoire
-    bicycle lcn 35 « La route des vergers » : 44 membres, 44 voies, 14 avec géométrie, 0 dans le territoire
-    bicycle lcn 2 « Loir et Châteaux » : 68 membres, 68 voies, 37 avec géométrie, 29 dans le territoire
-    bicycle ncn V47 « La Vallée du Loir à vélo 4/5 » : 267 membres, 267 voies, 84 avec géométrie, 63 dans le territoire
-    hiking lwn D « Sentier des Menhirs » : 59 membres, 59 voies, 59 avec géométrie, 58 dans le territoire
-    hiking lwn B « Sentier du Château de Gallerande » : 45 membres, 45 voies, 45 avec géométrie, 45 dans le territoire
-    hiking lwn C « Sentier de la Mare aux Cochons » : 59 membres, 58 voies, 58 avec géométrie, 58 dans le territoire
-    hiking lwn 09 « Chemin du Bord de Loir » : 36 membres, 36 voies, 36 avec géométrie, 36 dans le territoire
-    bicycle lcn 19 « Entre étang et village de caractère » : 64 membres, 64 voies, 64 avec géométrie, 64 dans le territoire
-  horaires saisis : 2 déchèterie(s)
-  commerces : 142
-  banques : 16
-  education : 31
-  parkings : 157
-  toilettes : 32
-  fontaines : 5
-  bibliotheques : 10
-  marches : 1
-  airesJeu : 22
-  equipementSportif : 124
-  antennes : 22
-  lockers_osm : aucun résultat (fichier non écrit)
-  dechets : 7
-  pompiers : 7
-  gendarmerie : 4
-  ehpad : 3
-  structures_pe : 3
-  officesTourisme : 1
-  campingcar : 4
-  patrimoineRural : 17
-  cours_eau : 583
-  velo : 6
-  randonnees_osm : 40
-1237 objets écrits pour geosudsarthe
+  overpass-api.de essai 3 : HTTP Error 502: Bad Gateway
+  overpass.kumi.systems essai 1 : Expecting value: line 1 column 1 (char 0)
+  overpass.kumi.systems essai 2 : Expecting value: line 1 column 1 (char 0)
+  overpass.kumi.systems essai 3 : Expecting value: line 1 column 1 (char 0)
+  overpass.private.coffee essai 1 : Expecting value: line 1 column 1 (char 0)
+  overpass.private.coffee essai 2 : Expecting value: line 1 column 1 (char 0)
+  overpass.private.coffee essai 3 : Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "/home/runner/work/cl4ire.github.io/cl4ire.github.io/outils/build_osm.py", line 493, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/cl4ire.github.io/cl4ire.github.io/outils/build_osm.py", line 462, in main
+    points = interroger(requete_points(bbox))
+  File "/home/runner/work/cl4ire.github.io/cl4ire.github.io/outils/build_osm.py", line 120, in interroger
+    raise RuntimeError(f"Overpass injoignable ({derniere})")
+RuntimeError: Overpass injoignable (Expecting value: line 1 column 1 (char 0))
 ### sources (geosudsarthe)
 == mairies
   répertoire des élus : colonnes code='Code de la commune' nom="Nom de l'élu" prénom="Prénom de l'élu" fonction='Libellé de la fonction'
@@ -69,10 +42,10 @@ Overpass : cours d'eau et itinéraires
 == plui
   zonage_plui : 576 -> urbanisme/zonage_plui_loir_luce_berce_filtre.geojson
 == dpe
-  dpe : 3326 -> urbanisme/dpe_loir_luce_berce.geojson
+  dpe : 3375 -> urbanisme/dpe_loir_luce_berce.geojson
 == dae
   écartés : 0 inactifs, 0 doublons
-  dae : 49 -> securite/dae.geojson
+  dae : 50 -> securite/dae.geojson
 ### dvf (geosudsarthe)
   Aubigné-Racan (72013)
     2021 : 269 lignes
@@ -246,36 +219,32 @@ Overpass : cours d'eau et itinéraires
   requeil.csv : 8 placés
   saint-jean-de-la-motte.csv : 4 placés
   savigne-sous-le-lude.csv : 2 placés
-  vaas.csv : 7 placés
+  vaas.csv : 8 placés
   verneil-le-chetif.csv : 2 placés
   yvre-le-polin.csv : 10 placés
-  5 assistantes maternelles non placées (adresse absente, incomplète ou hors du territoire) : Caroline THOMANN (72800 AUBIGNE RACAN) / Sandra CAMUS (72360 MAYET) / Marie Laure ROUSSILLON (72510 PONTVALLAIN) / Sandrine TISON (72510 REQUEIL) / Melissa CORBIN (Lieu-dit Verdillon 72500 VAAS)
+  4 assistantes maternelles non placées (adresse absente, incomplète ou hors du territoire) : Caroline THOMANN (72800 AUBIGNE RACAN) / Sandra CAMUS (72360 MAYET) / Marie Laure ROUSSILLON (72510 PONTVALLAIN) / Sandrine TISON (72510 REQUEIL)
   structures saisies : 0 ; trouvées sur OpenStreetMap : 3
     Relais Petite Enfance : Relais Petite Enfance (sans adresse)
     Crèche : Les petits pieds (sans adresse)
     Crèche : Le Jardin des Bambins (sans adresse)
-  petiteEnfance : 97 -> famille/petiteEnfance.geojson
+  petiteEnfance : 98 -> famille/petiteEnfance.geojson
 ### artisans (geosudsarthe)
 Aubigné-Racan : 15 artisans
 La Bruère-sur-Loir : 2 artisans
 La Chapelle-aux-Choux : 2 artisans
 Château-l'Hermitage : 2 artisans
-Chenu : 8 artisans
-Coulongé : 4 artisans
-Luché-Pringé : 7 artisans
-Le Lude : 37 artisans
-Mansigné : 17 artisans
-Mayet : 29 artisans
-Pontvallain : 17 artisans
-Requeil : 17 artisans
-Saint-Germain-d'Arcé : 1 artisans
-Saint-Jean-de-la-Motte : 17 artisans
-Sarcé : 3 artisans
-Savigné-sous-le-Lude : 6 artisans
-Vaas : 16 artisans
-Verneil-le-Chétif : 6 artisans
-Yvré-le-Pôlin : 19 artisans
-225 artisans écrits dans /home/runner/work/cl4ire.github.io/cl4ire.github.io/territoires/geosudsarthe/couches/commerces/artisans.geojson
+Traceback (most recent call last):
+  File "/home/runner/work/cl4ire.github.io/cl4ire.github.io/outils/build_artisans.py", line 236, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/cl4ire.github.io/cl4ire.github.io/outils/build_artisans.py", line 172, in main
+    j = appel({
+        "code_commune": insee, "activite_principale": ",".join(codes), "etat_administratif": "A",
+        "per_page": 25, "page": page, "limite_matching_etablissements": 100,
+    })
+  File "/home/runner/work/cl4ire.github.io/cl4ire.github.io/outils/build_artisans.py", line 103, in appel
+    raise RuntimeError("API injoignable : " + url)
+RuntimeError: API injoignable : https://recherche-entreprises.api.gouv.fr/search?code_commune=72077&activite_principale=16.23Z%2C25.11Z%2C25.62B%2C41.20A%2C41.20B%2C43.11Z%2C43.12A%2C43.12B%2C43.13Z%2C43.21A%2C43.21B%2C43.22A%2C43.22B%2C43.29A%2C43.29B%2C43.31Z%2C43.32A%2C43.32B%2C43.32C%2C43.33Z%2C43.34Z%2C43.39Z%2C43.91A%2C43.91B%2C43.99A%2C43.99C%2C43.99D%2C81.30Z%2C95.22Z%2C95.24Z&etat_administratif=A&per_page=25&page=1&limite_matching_etablissements=100
 ### associations (geosudsarthe)
 Téléchargement de https://media.interieur.gouv.fr/rna/rna_waldec_20261001.zip
 38630 lignes lues dans le RNA
@@ -416,11 +385,90 @@ Vaas : 32 associations
 Verneil-le-Chétif : 8 associations
 Yvré-le-Pôlin : 30 associations
 435 associations écrites dans /home/runner/work/cl4ire.github.io/cl4ire.github.io/territoires/geosudsarthe/couches/associations/associations.geojson
+### biodiversite (geosudsarthe)
+  Aubigné-Racan : 11658 observations, 1000 espèces, 26 menacées ou quasi menacées
+  La Bruère-sur-Loir : 2822 observations, 493 espèces, 6 menacées ou quasi menacées
+  La Chapelle-aux-Choux : 2891 observations, 644 espèces, 7 menacées ou quasi menacées
+  Château-l'Hermitage : 2161 observations, 495 espèces, 5 menacées ou quasi menacées
+  Chenu : 1916 observations, 622 espèces, 7 menacées ou quasi menacées
+  Coulongé : 1738 observations, 455 espèces, 1 menacées ou quasi menacées
+  Luché-Pringé : 15260 observations, 1000 espèces, 23 menacées ou quasi menacées
+  Le Lude : 10116 observations, 1000 espèces, 26 menacées ou quasi menacées
+  Mansigné : 5039 observations, 868 espèces, 17 menacées ou quasi menacées
+  Mayet : 10272 observations, 1000 espèces, 20 menacées ou quasi menacées
+  Pontvallain : 9302 observations, 1000 espèces, 10 menacées ou quasi menacées
+  Requeil : 2619 observations, 536 espèces, 7 menacées ou quasi menacées
+  Saint-Germain-d'Arcé : 1122 observations, 578 espèces, 8 menacées ou quasi menacées
+  Saint-Jean-de-la-Motte : 17965 observations, 909 espèces, 7 menacées ou quasi menacées
+  Sarcé : 1374 observations, 432 espèces, 1 menacées ou quasi menacées
+  Savigné-sous-le-Lude : 5054 observations, 1000 espèces, 22 menacées ou quasi menacées
+  Vaas : 6775 observations, 1000 espèces, 23 menacées ou quasi menacées
+  Verneil-le-Chétif : 1714 observations, 570 espèces, 4 menacées ou quasi menacées
+  Yvré-le-Pôlin : 3871 observations, 602 espèces, 7 menacées ou quasi menacées
+  biodiversité : 19 commune(s) -> nature/biodiversite_communes.json
+### nomsespeces (geosudsarthe)
+  Aubigné-Racan : 1000 espèces au total
+  La Bruère-sur-Loir : 1158 espèces au total
+  La Chapelle-aux-Choux : 1253 espèces au total
+  Château-l'Hermitage : 1310 espèces au total
+  Chenu : 1406 espèces au total
+  Coulongé : 1446 espèces au total
+  Luché-Pringé : 1640 espèces au total
+  Le Lude : 1739 espèces au total
+  Mansigné : 1811 espèces au total
+  Mayet : 2006 espèces au total
+  Pontvallain : 2124 espèces au total
+  Requeil : 2141 espèces au total
+  Saint-Germain-d'Arcé : 2225 espèces au total
+  Saint-Jean-de-la-Motte : 2274 espèces au total
+  Sarcé : 2281 espèces au total
+  Savigné-sous-le-Lude : 2436 espèces au total
+  Vaas : 2528 espèces au total
+  Verneil-le-Chétif : 2546 espèces au total
+  Yvré-le-Pôlin : 2560 espèces au total
+  200/2560 espèces traitées, 197 avec un nom français
+  400/2560 espèces traitées, 393 avec un nom français
+  600/2560 espèces traitées, 593 avec un nom français
+  800/2560 espèces traitées, 789 avec un nom français
+  1000/2560 espèces traitées, 985 avec un nom français
+  1200/2560 espèces traitées, 1170 avec un nom français
+  1400/2560 espèces traitées, 1356 avec un nom français
+  1600/2560 espèces traitées, 1541 avec un nom français
+  1800/2560 espèces traitées, 1727 avec un nom français
+  2000/2560 espèces traitées, 1852 avec un nom français
+  2200/2560 espèces traitées, 2037 avec un nom français
+  2400/2560 espèces traitées, 2178 avec un nom français
+  noms français : 2295/2560 espèces -> nature/noms_especes.json
+### ppr (geosudsarthe)
+ppr : 8 zones -> /home/runner/work/cl4ire.github.io/cl4ire.github.io/territoires/geosudsarthe/couches/risques/ppr_zones.geojson
+### onf (geosudsarthe)
+parcelles forestières : 240
+points de rencontre des secours : 38
+### sante (geosudsarthe)
+téléchargement https://static.data.gouv.fr/resources/finess-structures-1/20261201-032442/finess-structures-mensuel-202611.json.gz
+téléchargement https://static.data.gouv.fr/resources/annuaire-sante-extractions-des-donnees-en-libre-acces-des-professionnels-intervenant-dans-le-systeme-de-sante-rpps-format-zip/52a5dfc8-a144-4d50-9362-441716b6b142/20261208-124533/ps-libreacces-202612081223.zip
+geosudsarthe : 66 points (0 approximatifs) ; {'kine': 16, 'pharmacie': 9, 'osteo': 8, 'psy': 3, 'etablissement': 6, 'generaliste': 13, 'infirmier': 29, 'reeducation': 6, 'sagefemme': 1, 'dentiste': 1, 'specialiste': 3} ; 32 liens Doctolib
+### numerique (geosudsarthe)
+Téléchargement https://data.arcep.fr/fixe/maconnexioninternet/reference/last/operateur/operateur.csv
+Téléchargement https://data.arcep.fr/fixe/maconnexioninternet/base_imb/last/departement/base_imb_72.csv.gz
+Téléchargement https://data.arcep.fr/fixe/maconnexioninternet/eligibilite/last/departement/actuel_72.csv.gz
+/home/runner/work/cl4ire.github.io/cl4ire.github.io/territoires/geosudsarthe/couches/numerique/internet_fixe.geojson : 14704 objets, 2666 Ko
+Téléchargement https://data.arcep.fr/mobile/sites/last/2026_T2_sites_Metropole.csv
+/home/runner/work/cl4ire.github.io/cl4ire.github.io/territoires/geosudsarthe/couches/numerique/antennes.geojson : 70 objets, 20 Ko
+Téléchargement https://data.arcep.fr/mobile/couvertures_theoriques/last/Metropole/00_Metropole/2026_T2_couv_Metropole_OF_4G_data.gpkg.7z
+  Orange : 3 niveaux, carte au 2026-06-30
+Téléchargement https://data.arcep.fr/mobile/couvertures_theoriques/last/Metropole/00_Metropole/2026_T2_couv_Metropole_SFR0_4G_data.gpkg.7z
+  SFR : 3 niveaux, carte au 2026-06-30
+Téléchargement https://data.arcep.fr/mobile/couvertures_theoriques/last/Metropole/00_Metropole/2026_T2_couv_Metropole_BOUY_4G_data.gpkg.7z
+  Bouygues Telecom : 3 niveaux, carte au 2026-06-30
+Téléchargement https://data.arcep.fr/mobile/couvertures_theoriques/last/Metropole/00_Metropole/2026_T2_couv_Metropole_FREE_4G_data.gpkg.7z
+  Free : 3 niveaux, carte au 2026-06-30
+/home/runner/work/cl4ire.github.io/cl4ire.github.io/territoires/geosudsarthe/couches/numerique/couverture_4g.geojson : 12 objets, 1666 Ko
 ### fichiers (geosudsarthe)
-geosudsarthe : 42 fichiers disponibles
+geosudsarthe : 48 fichiers disponibles
 ### osm (geobelinois)
 Overpass : points d'intérêt
-  overpass-api.de : 946 éléments
+  overpass-api.de : 932 éléments
 Overpass : cours d'eau et itinéraires
   overpass-api.de : 246 éléments
   diagnostic : éléments par type {'way': 226, 'relation': 20} ; relations par route={'bicycle': 8, 'hiking': 12}
@@ -429,8 +477,8 @@ Overpass : cours d'eau et itinéraires
     hiking lwn - « Circuit de Carnuta à Bercé » : 13 membres, 13 voies, 9 avec géométrie, 0 dans le territoire
     hiking lwn - « Sentier de l'École de la Forêt » : 2 membres, 2 voies, 2 avec géométrie, 0 dans le territoire
     hiking lwn J5 « J5 » : 60 membres, 60 voies, 24 avec géométrie, 2 dans le territoire
-    bicycle ncn V44 « Vélobuissonnière » : 992 membres, 972 voies, 26 avec géométrie, 0 dans le territoire
-    bicycle rcn V438 « La Sarthe à Vélo du Mans à Château-du-Loir » : 286 membres, 286 voies, 14 avec géométrie, 0 dans le territoire
+    bicycle ncn V44 « Vélobuissonnière » : 995 membres, 975 voies, 26 avec géométrie, 0 dans le territoire
+    bicycle rcn V438 « La Sarthe à Vélo du Mans à Château-du-Loir » : 288 membres, 288 voies, 14 avec géométrie, 0 dans le territoire
     hiking nwn - « De la Manche aux Pyrénées 07, Saint-Mars-d'Outillé - Le Lude » : 185 membres, 185 voies, 72 avec géométrie, 25 dans le territoire
     hiking nwn - « De la Manche aux Pyrénées 07, Yvré-l'Évêque - Saint-Mars-d'Outillé » : 134 membres, 134 voies, 28 avec géométrie, 0 dans le territoire
     bicycle - - « ? » : 1 membres, 1 voies, 1 avec géométrie, 0 dans le territoire
@@ -438,7 +486,7 @@ Overpass : cours d'eau et itinéraires
     bicycle lcn - « Boulevard Nature » : 19 membres, 19 voies, 19 avec géométrie, 0 dans le territoire
   horaires saisis : 2 déchèterie(s)
   déchèteries voisines ajoutées : 2
-  commerces : 119
+  commerces : 126
   banques : 7
   education : 21
   parkings : 92
@@ -446,11 +494,10 @@ Overpass : cours d'eau et itinéraires
   fontaines : 3
   bibliotheques : 5
   marches : aucun résultat (fichier non écrit)
-  airesJeu : 9
-  equipementSportif : 76
-  antennes : 16
-  lockers_osm : 6
-  dechets : 8
+  airesJeu : 10
+  equipementSportif : 84
+  lockers_osm : 8
+  dechets : 9
   pompiers : 2
   gendarmerie : 2
   ehpad : 2
@@ -461,7 +508,7 @@ Overpass : cours d'eau et itinéraires
   cours_eau : 78
   velo : aucun résultat (fichier non écrit)
   randonnees_osm : 3
-479 objets écrits pour geobelinois
+482 objets écrits pour geobelinois
 ### sources (geobelinois)
 == mairies
   répertoire des élus : colonnes code='Code de la commune' nom="Nom de l'élu" prénom="Prénom de l'élu" fonction='Libellé de la fonction'
@@ -485,7 +532,7 @@ Overpass : cours d'eau et itinéraires
 == plui
   zonage_plui : 325 -> urbanisme/zonage_plui_loir_luce_berce_filtre.geojson
 == dpe
-  dpe : 2123 -> urbanisme/dpe_loir_luce_berce.geojson
+  dpe : 2156 -> urbanisme/dpe_loir_luce_berce.geojson
 == dae
   écartés : 0 inactifs, 0 doublons
   dae : 42 -> securite/dae.geojson
@@ -570,9 +617,9 @@ Overpass : cours d'eau et itinéraires
   petiteEnfance : 90 -> famille/petiteEnfance.geojson
 ### artisans (geobelinois)
 Écommoy : 49 artisans
-Laigné-Saint-Gervais : 17 artisans
+Laigné-Saint-Gervais : 18 artisans
 Marigné-Laillé : 24 artisans
-Moncé-en-Belin : 33 artisans
+Moncé-en-Belin : 32 artisans
 Saint-Biez-en-Belin : 3 artisans
 Saint-Ouen-en-Belin : 13 artisans
 Teloché : 37 artisans
@@ -679,5 +726,46 @@ Saint-Biez-en-Belin : 11 associations
 Saint-Ouen-en-Belin : 14 associations
 Teloché : 49 associations
 248 associations écrites dans /home/runner/work/cl4ire.github.io/cl4ire.github.io/territoires/geobelinois/couches/associations/associations.geojson
+### biodiversite (geobelinois)
+  Écommoy : 4438 observations, 861 espèces, 12 menacées ou quasi menacées
+  Laigné-Saint-Gervais : 3517 observations, 658 espèces, 6 menacées ou quasi menacées
+  Marigné-Laillé : 3892 observations, 597 espèces, 11 menacées ou quasi menacées
+  Moncé-en-Belin : 3540 observations, 679 espèces, 7 menacées ou quasi menacées
+  Saint-Biez-en-Belin : 2700 observations, 560 espèces, 8 menacées ou quasi menacées
+  Saint-Ouen-en-Belin : 4687 observations, 583 espèces, 10 menacées ou quasi menacées
+  Teloché : 7793 observations, 1000 espèces, 13 menacées ou quasi menacées
+  biodiversité : 7 commune(s) -> nature/biodiversite_communes.json
+### nomsespeces (geobelinois)
+  Écommoy : 861 espèces au total
+  Laigné-Saint-Gervais : 1074 espèces au total
+  Marigné-Laillé : 1269 espèces au total
+  Moncé-en-Belin : 1364 espèces au total
+  Saint-Biez-en-Belin : 1477 espèces au total
+  Saint-Ouen-en-Belin : 1567 espèces au total
+  Teloché : 1675 espèces au total
+  200/1675 espèces traitées, 198 avec un nom français
+  400/1675 espèces traitées, 398 avec un nom français
+  600/1675 espèces traitées, 594 avec un nom français
+  800/1675 espèces traitées, 786 avec un nom français
+  1000/1675 espèces traitées, 981 avec un nom français
+  1200/1675 espèces traitées, 1162 avec un nom français
+  1400/1675 espèces traitées, 1343 avec un nom français
+  1600/1675 espèces traitées, 1523 avec un nom français
+  noms français : 1597/1675 espèces -> nature/noms_especes.json
+### ppr (geobelinois)
+ppr : aucune zone sur ce territoire, pas de fichier
+### onf (geobelinois)
+parcelles forestières : 236
+points de rencontre des secours : 8
+### sante (geobelinois)
+geobelinois : 43 points (2 approximatifs) ; {'dentiste': 3, 'generaliste': 14, 'infirmier': 19, 'kine': 10, 'osteo': 8, 'pharmacie': 5, 'reeducation': 13, 'sagefemme': 2, 'etablissement': 1} ; 29 liens Doctolib
+### numerique (geobelinois)
+/home/runner/work/cl4ire.github.io/cl4ire.github.io/territoires/geobelinois/couches/numerique/internet_fixe.geojson : 10109 objets, 1871 Ko
+/home/runner/work/cl4ire.github.io/cl4ire.github.io/territoires/geobelinois/couches/numerique/antennes.geojson : 59 objets, 15 Ko
+  Orange : 3 niveaux, carte au 2026-06-30
+  SFR : 3 niveaux, carte au 2026-06-30
+  Bouygues Telecom : 3 niveaux, carte au 2026-06-30
+  Free : 3 niveaux, carte au 2026-06-30
+/home/runner/work/cl4ire.github.io/cl4ire.github.io/territoires/geobelinois/couches/numerique/couverture_4g.geojson : 12 objets, 379 Ko
 ### fichiers (geobelinois)
-geobelinois : 40 fichiers disponibles
+geobelinois : 45 fichiers disponibles
