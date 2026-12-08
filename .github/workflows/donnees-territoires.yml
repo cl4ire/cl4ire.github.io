@@ -14,6 +14,7 @@ name: Données des territoires (OpenStreetMap, SIRENE, RNA)
 # - zones réglementées des plans de prévention des risques (outils/build_ppr.py, DDT de la Sarthe)
 # - parcelles forestières ONF et points de rencontre des secours en forêt (outils/build_onf.py)
 # - acteurs de santé : professionnels libéraux et établissements (outils/build_sante.py, Annuaire Santé + FINESS)
+# - internet fixe à l'adresse, couverture 4G par opérateur, antennes 4G/5G (outils/build_numerique.py, Arcep)
 # puis met à jour `fichiersDisponibles` de chaque territoire (outils/maj_fichiers_disponibles.py)
 # et commite directement sur main (seuls les dossiers territoires/<id>/ changent : GéoBercé n'est pas touché).
 # Chaque étape qui échoue est signalée, les autres sont quand même gardées.
@@ -35,6 +36,9 @@ jobs:
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
+
+      - name: Bibliothèques Python (cartes de couverture mobile)
+        run: pip install --quiet shapely pyproj
 
       - name: Données de chaque territoire
         id: donnees
@@ -69,6 +73,8 @@ jobs:
             etape ppr python3 outils/build_ppr.py --territoire "$id"
             etape onf python3 outils/build_onf.py --territoire "$id"
             etape sante python3 outils/build_sante.py --territoire "$id"
+            # Fichiers Arcep gardés dans /tmp/arcep-cache : téléchargés une seule fois pour tous les territoires.
+            etape numerique python3 outils/build_numerique.py --territoire "$id"
             etape fichiers python3 outils/maj_fichiers_disponibles.py --territoire "$id"
             echo "::endgroup::"
           done
