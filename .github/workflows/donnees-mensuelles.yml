@@ -6,6 +6,9 @@ name: Données mensuelles (artisans, associations, santé, internet et mobile)
 # - couches/securite/sante.geojson (Annuaire Santé RPPS + FINESS, outils/build_sante.py)
 # - couches/numerique/ : internet fixe, couverture 4G, antennes (Arcep, outils/build_numerique.py ;
 #   l'Arcep publie chaque trimestre, les mois sans nouveauté ne changent rien)
+# - couches/nature/cultures.geojson (RPG IGN, build_cultures.py), couches/nature/poissons.geojson (Hub'eau,
+#   build_poissons.py), couches/mobilite/accidents.geojson (BAAC, build_accidents.py),
+#   couches/mobilite/horaires_aleop.json (GTFS Aléop de la Région, build_horaires_aleop.py)
 # Chaque script s'arrête en erreur s'il ne trouve rien : le fichier existant
 # est alors gardé tel quel, et l'autre couche est quand même mise à jour.
 on:
@@ -44,6 +47,17 @@ jobs:
           pip install --quiet shapely pyproj
           python3 outils/build_numerique.py
 
+      - name: Cultures, poissons, accidents, horaires Aléop
+        id: nouvelles
+        continue-on-error: true
+        run: |
+          echecs=""
+          python3 outils/build_cultures.py || echecs="$echecs cultures"
+          python3 outils/build_poissons.py || echecs="$echecs poissons"
+          python3 outils/build_accidents.py || echecs="$echecs accidents"
+          python3 outils/build_horaires_aleop.py || echecs="$echecs horaires"
+          [ -z "$echecs" ] || { echo "::error::Échec :$echecs"; exit 1; }
+
       - name: Commit si les données ont changé
         run: |
           set -euo pipefail
@@ -53,6 +67,10 @@ jobs:
           git add couches/numerique
           if ! git diff --cached --quiet; then
             git commit -m "Mise à jour d'internet fixe et du réseau mobile (Arcep)"
+          fi
+          git add couches/nature/cultures.geojson couches/nature/poissons.geojson couches/mobilite/accidents.geojson couches/mobilite/horaires_aleop.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Mise à jour des cultures, poissons, accidents et horaires Aléop"
           fi
           git add couches/commerces/artisans.geojson couches/associations/associations.geojson couches/securite/sante.geojson
           # Seule la date de mise à jour a changé ? Rien à publier pour ces trois couches.
@@ -65,7 +83,7 @@ jobs:
           git push
 
       - name: Signaler un échec
-        if: steps.artisans.outcome == 'failure' || steps.associations.outcome == 'failure' || steps.sante.outcome == 'failure' || steps.numerique.outcome == 'failure'
+        if: steps.artisans.outcome == 'failure' || steps.associations.outcome == 'failure' || steps.sante.outcome == 'failure' || steps.numerique.outcome == 'failure' || steps.nouvelles.outcome == 'failure'
         run: |
-          echo "::error::Artisans : ${{ steps.artisans.outcome }} · Associations : ${{ steps.associations.outcome }} · Santé : ${{ steps.sante.outcome }} · Internet et mobile : ${{ steps.numerique.outcome }}"
+          echo "::error::Artisans : ${{ steps.artisans.outcome }} · Associations : ${{ steps.associations.outcome }} · Santé : ${{ steps.sante.outcome }} · Internet et mobile : ${{ steps.numerique.outcome }} · Cultures, poissons, accidents, horaires : ${{ steps.nouvelles.outcome }}"
           exit 1

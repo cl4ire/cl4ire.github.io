@@ -15,6 +15,8 @@ name: Données des territoires (OpenStreetMap, SIRENE, RNA)
 # - parcelles forestières ONF et points de rencontre des secours en forêt (outils/build_onf.py)
 # - acteurs de santé : professionnels libéraux et établissements (outils/build_sante.py, Annuaire Santé + FINESS)
 # - internet fixe à l'adresse, couverture 4G par opérateur, antennes 4G/5G (outils/build_numerique.py, Arcep)
+# - cultures des champs (outils/build_cultures.py, RPG IGN), poissons des rivières (build_poissons.py, Hub'eau),
+#   accidents de la route (build_accidents.py, BAAC), horaires prévus Aléop (build_horaires_aleop.py, GTFS Région)
 # puis met à jour `fichiersDisponibles` de chaque territoire (outils/maj_fichiers_disponibles.py)
 # et commite directement sur main (seuls les dossiers territoires/<id>/ changent : GéoBercé n'est pas touché).
 # Chaque étape qui échoue est signalée, les autres sont quand même gardées.
@@ -75,6 +77,11 @@ jobs:
             etape sante python3 outils/build_sante.py --territoire "$id"
             # Fichiers Arcep gardés dans /tmp/arcep-cache : téléchargés une seule fois pour tous les territoires.
             etape numerique python3 outils/build_numerique.py --territoire "$id"
+            etape cultures python3 outils/build_cultures.py --territoire "$id"
+            etape poissons python3 outils/build_poissons.py --territoire "$id"
+            # Fichiers BAAC gardés dans /tmp/baac-cache et GTFS dans /tmp/aleop-gtfs.zip : un seul téléchargement.
+            etape accidents python3 outils/build_accidents.py --territoire "$id"
+            etape horairesaleop python3 outils/build_horaires_aleop.py --territoire "$id"
             etape fichiers python3 outils/maj_fichiers_disponibles.py --territoire "$id"
             echo "::endgroup::"
           done
