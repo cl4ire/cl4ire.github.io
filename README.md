@@ -3879,3 +3879,25 @@ couches `medecins` / `dentistes` tirées d'OpenStreetMap, quasi vides ici.
   Doctolib n'a pas d'API ouverte et ses CGU interdisent l'extraction
   automatique : pas de vérification automatique, le fichier se complète à la
   main et `build_sante.py` l'applique à chaque reconstruction.
+
+## Cultures des champs, poissons des rivières, accidents de la route, horaires Aléop (décembre 2026)
+
+Quatre ajouts sur les trois cartes, chacun avec son script relancé chaque mois
+(`donnees-mensuelles.yml` pour GéoBercé, `donnees-territoires.yml` pour les autres) :
+
+- **Cultures des champs** (`cultures`, Nature & rando) : `outils/build_cultures.py`, registre parcellaire
+  graphique **anonymisé** de l'IGN (WFS `RPG.LATEST:parcelles_graphiques`, Licence Ouverte). On ne garde que
+  la culture, la famille, la surface et les mentions bio / prairie permanente : aucun identifiant
+  d'exploitant (la couche « catégorisée » 2024 de l'IGN en contient, elle n'est pas utilisée). Environ
+  10 000 parcelles à GéoBercé : affichée à partir du zoom 13 et seulement dans la vue (`viewportOnly`) ;
+  les catégories de la légende fonctionnent aussi pour ces couches (panel.js, layers.js).
+  Les haies IGN ont été écartées : plus de 45 000 tronçons, trop lourd.
+- **Poissons des rivières** (`poissons`) : `outils/build_poissons.py`, pêches d'inventaire de l'OFB (API Hub'eau
+  « État piscicole », depuis 2010). Espèces et effectifs de la dernière pêche, indice poissons rivière (IPR).
+  Aucun lieu de pêche depuis 2010 dans le Bélinois : la couche n'y apparaît pas.
+- **Accidents de la route** (`accidents`, Mobilité) : `outils/build_accidents.py`, fichiers BAAC du ministère de
+  l'Intérieur (5 dernières années publiées). Mois et année seulement, ni âge, ni sexe, ni heure, et pas de bouton
+  d'itinéraire.
+- **Horaires prévus Aléop** (fiche des arrêts) : `outils/build_horaires_aleop.py`, GTFS de la Région
+  (donnees.paysdelaloire.fr) → `couches/mobilite/horaires_aleop.json`, lu à l'ouverture d'une fiche d'arrêt
+  (`remplirHorairesAleop`, popup.js). Horaires théoriques, pas le temps réel (qui demande une clé).
