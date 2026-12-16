@@ -3901,3 +3901,18 @@ Quatre ajouts sur les trois cartes, chacun avec son script relancé chaque mois
 - **Horaires prévus Aléop** (fiche des arrêts) : `outils/build_horaires_aleop.py`, GTFS de la Région
   (donnees.paysdelaloire.fr) → `couches/mobilite/horaires_aleop.json`, lu à l'ouverture d'une fiche d'arrêt
   (`remplirHorairesAleop`, popup.js). Horaires théoriques, pas le temps réel (qui demande une clé).
+
+### Bruit des routes et électricité produite (décembre 2026)
+
+- **Bruit des routes** (`bruit`, Risques & prévention) : `outils/build_bruit.py`, classement sonore des
+  infrastructures de la DDT de la Sarthe (flux WFS geo-ide, GML en Lambert 93) : routes de la révision 2025,
+  voies ferrées de la révision 2020 (aucune dans nos trois territoires pour l'instant). Le script trace avec
+  shapely la bande du « secteur affecté par le bruit » (10 à 300 m de chaque côté selon la catégorie, depuis
+  le bord de la chaussée) : dans cette bande, un logement neuf doit être isolé contre le bruit. Ce n'est pas
+  une mesure du bruit.
+- **Électricité produite dans ma commune** (`electricite`, Habitat & urbanisme) : `outils/build_electricite.py`,
+  registre national des installations de production et de stockage d'électricité (ODRÉ,
+  odre.opendatasoft.com, trimestriel). Par commune : puissance installée, électricité envoyée sur le réseau
+  en un an (autoconsommation non comptée), détail par filière, installations de 250 kW et plus une par une
+  (souvent « Confidentiel » dans le registre), batteries. Couleur selon les kWh par habitant (repère :
+  environ 2 300 kWh consommés par habitant à la maison).
